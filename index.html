@@ -66,7 +66,13 @@
       .scheme-tab:hover{color:var(--ink)}
       .scheme-tab[aria-pressed="true"]{background:var(--accent);color:#fff}
       @media (prefers-color-scheme: dark){ .scheme-tab[aria-pressed="true"]{color:#06222a} }
-      .classify .chips{margin-top:12px}
+      .cat-row{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+      .cat-label{font-weight:700;font-size:.92rem;color:var(--muted);white-space:nowrap}
+      .cat-select{appearance:none;-webkit-appearance:none;flex:1 1 260px;max-width:460px;border:1px solid var(--line);background-color:var(--surface);color:var(--ink);border-radius:999px;padding:10px 42px 10px 18px;font:inherit;font-size:.98rem;font-weight:700;cursor:pointer;min-height:2.75rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235b6d7d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+      .cat-select:hover{border-color:var(--accent)}
+      .cat-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+      .cat-current{color:var(--muted);font-size:.88rem}
+      .cat-current b{color:var(--accent-ink)}
       .classify-note{color:var(--muted);font-size:.85rem;margin:10px 0 2px}
       .cls-tags{display:flex;flex-wrap:wrap;gap:5px}
       .cls-tag{font-size:.72rem;line-height:1.5;border-radius:999px;padding:2px 8px;background:var(--surface-2);color:var(--muted);border:1px solid transparent;white-space:nowrap}
@@ -119,7 +125,7 @@
       footer p{margin:0 0 8px}
 
       @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} .stats{grid-template-columns:repeat(2,1fr)} }
-      @media (max-width:620px){ .grid,.featured{grid-template-columns:1fr} .wrap{padding:0 16px 48px} header{padding-top:26px} .scheme-tabs{border-radius:16px} .scheme-tab{flex:1 1 40%;padding:8px 8px} .classify{padding:12px 12px 10px} }
+      @media (max-width:620px){ .cat-select{flex-basis:100%;max-width:none} .grid,.featured{grid-template-columns:1fr} .wrap{padding:0 16px 48px} header{padding-top:26px} .scheme-tabs{border-radius:16px} .scheme-tab{flex:1 1 40%;padding:8px 8px} .classify{padding:12px 12px 10px} }
       @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .open svg{transition:none} }
     </style>
   </head>
@@ -128,7 +134,7 @@
       <header>
         <div class="kicker">儲存貼文整理 · SAVED POSTS, PLAYLISTS &amp; NOTES</div>
         <h1>AI、智慧醫療儲存貼文、YouTube 影片與 OneNote 筆記</h1>
-        <p class="lede">從你在 <strong>Facebook</strong>、<strong>Threads</strong> 的儲存貼文、<strong>YouTube</strong> 播放清單與 <strong>OneNote「人工智慧」筆記本</strong>中，篩出與 AI、智慧醫療、醫療研究相關的項目，依主題重新整理。貼文附重點摘要與原文連結；YouTube 部分逐部篩選，只收相關影片；OneNote 部分收錄你挑選的 151 頁筆記，逐頁附中文摘要。全部內容可依<strong>主題領域（19 類）、內容類型、應用場景、發表年代</strong>四種分類方式切換點選。</p>
+        <p class="lede">從你在 <strong>Facebook</strong>、<strong>Threads</strong> 的儲存貼文、<strong>YouTube</strong> 播放清單與 <strong>OneNote「人工智慧」筆記本</strong>中，篩出與 AI、智慧醫療、醫療研究相關的項目，依主題重新整理。貼文附重點摘要與原文連結；YouTube 部分逐部篩選，只收相關影片；OneNote 部分收錄你挑選的 151 頁筆記，逐頁附中文摘要。全部內容可依<strong>主題領域（19 類）、內容類型（14 類）、應用場景（16 類）、發表年代</strong>四種分類方式切換，類別用下拉選單選擇。</p>
         <div class="stats" role="list">
           <div class="stat" role="listitem"><b>28</b><span>則入選貼文</span></div>
           <div class="stat" role="listitem"><b>21</b><span>則來自 Facebook</span></div>
@@ -137,7 +143,7 @@
           <div class="stat" role="listitem"><b>10</b><span>個影片來源播放清單</span></div>
           <div class="stat" role="listitem"><b>151</b><span>頁 OneNote 筆記</span></div>
         </div>
-        <p class="scope"><b>整理範圍（2026-12-10 擷取）：</b>Facebook 全部儲存共 606 則，本頁以「智慧醫療」收藏（27 則）為主軸，另從「醫療研究」收藏補入 AI 相關項目；Threads 儲存共 14 則，11 則可讀，其中 7 則與 AI 相關入選；未入選的可讀貼文為嘉義美食、東京旅遊、語錄與一則圖片輪播，另有 3 則無法顯示，均未列入本頁。YouTube 部分：從 12 個 AI／智慧醫療相關播放清單共 281 部影片逐部篩選，排除純臨床衛教、3C 開箱與一般電腦技巧等不相關內容後入選 208 部，去重後 205 部；「醫療相關」與「電腦相關」兩清單逐部檢視後無入選影片。另有 9 部影片被 YouTube 隱藏為無法播放、無標題可判斷，未列入；51 部入選影片的個別連結尚未確認，卡片先連回所屬播放清單並標示「連結待確認」。先前移除的 NVIDIA Taiwan、李宏毅機器學習與 Google AI Agents 課程不在本次篩選範圍。<b>OneNote 部分（2026-12-11 挑選）：</b>從「人工智慧」筆記本（14 節、約 643 頁）中挑選 151 頁——智慧醫療 133 頁、人工智慧 14 頁、產學醫交流 1 頁、程式語言 3 頁——逐頁閱讀後撰寫中文摘要；筆記沒有公開連結，以標題、所屬節與摘要呈現。少數頁面為圖片剪輯或僅含影片而無可擷取正文，摘要已據標題與可見內容說明；已知重複收錄（如智慧醫療第 76／80、112／119、123／131、124／133 頁）保留原樣並在摘要中註明。<b>重新分類（2026-12-12）：</b>全部 384 則內容（貼文、影片、筆記）另依四種方式歸類——主題領域改為 19 類精確主題（醫學影像AI、臨床決策支援與治療、生成式AI與醫療LLM、AI Agent與自動化、智慧醫院與醫療流程、遠距醫療與長照照護、穿戴與感測裝置、醫療機器人與手術輔助、藥物研發與用藥安全、基因體與精準醫療、研究方法與學術工具、AI法規、取證與倫理、醫療資訊系統與EMR、公共衛生與防疫、醫學教育與人才培育、產業、新創與專利布局、機器學習與程式基礎、語音與自然語言處理、其他與跨域應用），逐項依標題與摘要的主要主題判斷、每項只歸一類；內容類型（研究論文、產品新創、教學資源、臨床應用、產業新聞）與應用場景（診斷、治療、照護、行政流程、研究工具）維持原分類；發表年代依標題、摘要或來源中可辨識的年份歸類（貼文以其日期為準），無法辨識者歸「年份不明」。四種分類可切換點選，與平台篩選、搜尋同時作用；每張卡片下方標示其四種分類結果。</p>
+        <p class="scope"><b>整理範圍（2026-12-10 擷取）：</b>Facebook 全部儲存共 606 則，本頁以「智慧醫療」收藏（27 則）為主軸，另從「醫療研究」收藏補入 AI 相關項目；Threads 儲存共 14 則，11 則可讀，其中 7 則與 AI 相關入選；未入選的可讀貼文為嘉義美食、東京旅遊、語錄與一則圖片輪播，另有 3 則無法顯示，均未列入本頁。YouTube 部分：從 12 個 AI／智慧醫療相關播放清單共 281 部影片逐部篩選，排除純臨床衛教、3C 開箱與一般電腦技巧等不相關內容後入選 208 部，去重後 205 部；「醫療相關」與「電腦相關」兩清單逐部檢視後無入選影片。另有 9 部影片被 YouTube 隱藏為無法播放、無標題可判斷，未列入；51 部入選影片的個別連結尚未確認，卡片先連回所屬播放清單並標示「連結待確認」。先前移除的 NVIDIA Taiwan、李宏毅機器學習與 Google AI Agents 課程不在本次篩選範圍。<b>OneNote 部分（2026-12-11 挑選）：</b>從「人工智慧」筆記本（14 節、約 643 頁）中挑選 151 頁——智慧醫療 133 頁、人工智慧 14 頁、產學醫交流 1 頁、程式語言 3 頁——逐頁閱讀後撰寫中文摘要；筆記沒有公開連結，以標題、所屬節與摘要呈現。少數頁面為圖片剪輯或僅含影片而無可擷取正文，摘要已據標題與可見內容說明；已知重複收錄（如智慧醫療第 76／80、112／119、123／131、124／133 頁）保留原樣並在摘要中註明。<b>重新分類（2026-12-12）：</b>全部 384 則內容（貼文、影片、筆記）另依四種方式歸類——主題領域改為 19 類精確主題（醫學影像AI、臨床決策支援與治療、生成式AI與醫療LLM、AI Agent與自動化、智慧醫院與醫療流程、遠距醫療與長照照護、穿戴與感測裝置、醫療機器人與手術輔助、藥物研發與用藥安全、基因體與精準醫療、研究方法與學術工具、AI法規、取證與倫理、醫療資訊系統與EMR、公共衛生與防疫、醫學教育與人才培育、產業、新創與專利布局、機器學習與程式基礎、語音與自然語言處理、其他與跨域應用），逐項依標題與摘要的主要主題判斷、每項只歸一類；內容類型重新分為 14 類（研究論文、系統性回顧與統合分析、臨床試驗與實證、產品與裝置、軟體平台與工具、教學課程、教學文章與懶人包、演講與研討會、產業新聞與政策、專利與法規文件、案例分享、開源專案、資料集與基準、其他），應用場景重新分為 16 類（疾病診斷、風險預測與預警、治療決策、手術輔助、用藥管理、慢性病照護、長照與居家照護、急重症監測、健康促進與預防、醫院行政與流程、病歷與文件處理、醫學研究、醫學教育、公共衛生、通用AI與程式開發、其他），同樣逐項依標題與摘要判斷、每項只歸一類；發表年代依標題、摘要或來源中可辨識的年份歸類（貼文以其日期為準），無法辨識者歸「年份不明」。四種分類方式可切換，類別以下拉選單選擇（選項括號數字隨平台與搜尋即時更新），與平台篩選、搜尋同時作用；每張卡片下方標示其四種分類結果。</p>
       </header>
 
       <div class="controls">
@@ -162,7 +168,11 @@
               <button class="scheme-tab" data-scheme="year" aria-pressed="false">發表年代</button>
             </div>
           </div>
-          <div class="chips" id="catChips" role="group" aria-label="依主題領域篩選"></div>
+          <div class="cat-row">
+            <label class="cat-label" id="catLabel" for="catSelect">主題領域</label>
+            <select class="cat-select" id="catSelect" aria-label="依主題領域篩選"></select>
+            <span class="cat-current" id="catCurrent" aria-live="polite"></span>
+          </div>
           <p class="classify-note" id="schemeNote"></p>
         </div>
         <p class="result-line" id="resultLine" aria-live="polite"></p>
@@ -208,8 +218,8 @@
 
       /* ---------- 四種分類：主題領域 / 內容類型 / 應用場景 / 發表年代 ----------
          主題領域（19 類）逐項依標題與摘要判斷，見下方 TOPIC_ASSIGN 對照表；
-         內容類型與應用場景依標題與摘要關鍵字歸類（標題權重最高），
-         並參考原有主題標籤與來源（播放清單／筆記節／作者）；
+         內容類型（14 類）與應用場景（16 類）同樣逐項依標題與摘要判斷，
+         見下方 TYPE_ASSIGN / SCENE_ASSIGN 對照表；
          年份以標題、摘要或來源中可辨識的年份為準，無法辨識者歸「年份不明」。 */
       var SCHEMES = {
         domain: { label: "主題領域", short: "主題", cats: {
@@ -220,72 +230,24 @@
             emr: "醫療資訊系統與EMR", public: "公共衛生與防疫", education: "醫學教育與人才培育",
             industry: "產業、新創與專利布局", ml: "機器學習與程式基礎", speech: "語音與自然語言處理",
             other: "其他與跨域應用" },
-          note: "主題領域共 19 類，全部 384 則內容逐項依標題與摘要的主題判斷、每項只歸一類（例如以影像判讀為主者歸醫學影像AI、以病歷／HIS／編碼為主者歸醫療資訊系統與EMR、以專利與商業布局為主者歸產業、新創與專利布局）。按鈕數字隨平台篩選與搜尋即時更新，可與其他分類方式切換使用。" },
-        type: { label: "內容類型", short: "類型", cats: { paper: "研究論文", product: "產品新創", tutorial: "教學資源", clinical: "臨床應用", news: "產業新聞" },
-          note: "依內容類型分類全部內容：研究論文、產品新創、教學資源、臨床應用、產業新聞。點選類別即可篩選，可與平台篩選、搜尋同時使用。" },
-        scene: { label: "應用場景", short: "場景", cats: { diagnosis: "診斷", treatment: "治療", care: "照護", admin: "行政流程", research: "研究工具" },
-          note: "依應用場景分類全部內容：診斷、治療、照護、行政流程、研究工具。點選類別即可篩選，可與平台篩選、搜尋同時使用。" },
+          note: "主題領域共 19 類，全部 384 則內容逐項依標題與摘要的主題判斷、每項只歸一類（例如以影像判讀為主者歸醫學影像AI、以病歷／HIS／編碼為主者歸醫療資訊系統與EMR、以專利與商業布局為主者歸產業、新創與專利布局）。用下拉選單選類別，括號數字隨平台篩選與搜尋即時更新，可與其他分類方式切換使用。" },
+        type: { label: "內容類型", short: "類型", cats: {
+            paper: "研究論文", review: "系統性回顧與統合分析", trial: "臨床試驗與實證",
+            device: "產品與裝置", software: "軟體平台與工具", course: "教學課程",
+            guide: "教學文章與懶人包", talk: "演講與研討會", news: "產業新聞與政策",
+            patent: "專利與法規文件", case: "案例分享", opensource: "開源專案",
+            dataset: "資料集與基準", other: "其他" },
+          note: "內容類型共 14 類，全部 384 則逐項依標題與摘要判斷、每項只歸一類（例如期刊研究成果歸研究論文、統合分析方法與實作歸系統性回顧與統合分析、醫院導入經驗歸案例分享、專利分析與法規指引歸專利與法規文件）。用下拉選單選類別，括號數字隨平台篩選與搜尋即時更新。" },
+        scene: { label: "應用場景", short: "場景", cats: {
+            diagnosis: "疾病診斷", prediction: "風險預測與預警", treatment: "治療決策",
+            surgery: "手術輔助", medication: "用藥管理", chronic: "慢性病照護",
+            longterm: "長照與居家照護", critical: "急重症監測", prevention: "健康促進與預防",
+            admin: "醫院行政與流程", records: "病歷與文件處理", research: "醫學研究",
+            education: "醫學教育", public: "公共衛生", general: "通用AI與程式開發", other: "其他" },
+          note: "應用場景共 16 類，全部 384 則逐項依標題與摘要判斷、每項只歸一類（例如影像判讀與篩檢歸疾病診斷、透析與慢病管理歸慢性病照護、病歷生成與疾病編碼歸病歷與文件處理、非醫療的 AI 工具與程式教學歸通用AI與程式開發）。用下拉選單選類別，括號數字隨平台篩選與搜尋即時更新。" },
         year: { label: "發表年代", short: "年份", cats: {},
-          note: "依發表或發布年份分類全部內容；年份以標題、摘要或來源中可辨識的年份為準（貼文以其日期為準），無法辨識者歸入「年份不明」。點選年份即可篩選，可與平台篩選、搜尋同時使用。" }
+          note: "依發表或發布年份分類全部內容；年份以標題、摘要或來源中可辨識的年份為準（貼文以其日期為準），無法辨識者歸入「年份不明」。用下拉選單選年份，括號數字隨平台篩選與搜尋即時更新，可與平台篩選、搜尋同時使用。" }
       };
-      var CLS_RULES = {
-        type: [
-          ["tutorial", ["課程","教學","教程","入門","懶人包","資源整理","資源盤點","實作","操作說明","說明影片","工作坊","研習","學習心得","技巧","攻略","秘技","密技","如何使用","如何用","完整教學","培訓","講座","演講","短講","解剖課","原理","開發流程","實務","方法","用法","系列","詳解","解析","指南","zotero","endnote","森林圖","meta-analysis","統合分析","網絡統合","prisma","迴歸","回归","knn","lasso","支持向量","神經網絡","神经网络","深度學習","深度学习","機器學習課程","机器学习课程","強化學習","强化学习","主成分","貝葉斯","贝叶斯","高斯","em算法","馬爾科夫","马尔科夫","語音識別","语音识别","哲學","哲学","標註編輯","格式轉換","批量","下載文獻","參考文獻","competing risk","evidence from","introduction to","primer on","webinar","informatics"], 2],
-          ["paper", ["研究報告","登上nature","nature","lancet","jama","期刊","論文發表","發表於","刊於","刊出","臨床試驗","準確率達","準確度升","研究成果","新成果","綜述","综述","medmamba","deepvariant","基因組","基因檢測","gwas","風險預測模型","聯邦式學習","聯合學習","跨院驗證","生物醫藥大型數據集"], 2],
-          ["product", ["新創","產品","app","平台","demo","展示","裝置","解決方案","商機","募資","獲獎","創新獎","國家新創獎","開源模型","開源成","推出","發布","发布","上市","量產","開箱","實測","助手","機器人","眼鏡","藥櫃","面罩","儀器","軟體","系統","專用","醫療大模型","醫療ai模型","工具"], 1.5],
-          ["clinical", ["臨床","輔助判讀","輔助診斷","篩檢","篩查","檢測","判讀","看診","診療","治療","照護","護理","急診","病房","遠距","導入","落地","應用實例","臨床應用","醫師助理","預警系統","早期預警","輔助揪","揪出","檢傷","處方","應用場景","助攻"], 2],
-          ["news", ["新聞","報導","趨勢","市場","產業","高峰會","高峰論壇","論壇","記者會","博覽會","科技展","政策","專利趨勢","專利分析","合作","投資","願景","現況","推動","轉型","頂尖","大會","交流會","成果發表會","發表會","研討會","專題研習會","周報","新知","動態","要聞","專題報導","焦點報導","新聞稿","宣布","攜手","聯手","衝刺","布局","策略","藍海","革命","風席捲","大賽","競賽","挑戰","機會","務實的路","下一步","fda","釋出","十大","潛力","商品化","樣板","概況","戰略","專訪","盤點","扶植","產學"], 2]
-        ],
-        scene: [
-          ["diagnosis", ["診斷","篩檢","篩查","檢測","判讀","影像辨識","病灶","抗藥性","血鉀","黃疸","斜視","骨鬆","巴金森","阿茲海默","貧血","anemia","敗血症","腎損傷","aki","風險預測","早期預警","預警系統","檢傷","風險分級","分類模型","疾病分類","基因檢測","眼底檢查","尿檢","血糖","射血分數","診療","臨床決策","cdss","醫診器","檢查"], 2],
-          ["diagnosis", ["癌","腫瘤","心肌梗塞","心律不整","腦出血","中風","肺炎","結核","前列腺","乳癌","肺癌","大腸癌","食道癌","胃癌","皮膚癌","膀胱癌","血癌","腦瘤","聽神經瘤","肝癌","復發","冠心病","視網膜病變","心臟瓣膜","血氧","血壓"], 1],
-          ["treatment", ["治療","處方","用藥","藥物","藥櫃","手術","術後","術中","透析","洗腎","血液透析","腹膜透析","復健","針灸","新藥","電玩處方","adhd","輸液","點滴","治療決策","治療計畫","治療成效","靜脈定位","止血"], 2],
-          ["care", ["照護","照顧","護理","長照","陪伴","跌倒","防跌","離床","尿床","嬰兒","新生兒","早產兒","傷口","健促","健康促進","防疫","面罩","居家","在家","健康管理","守護","病人安全","管路安全","轉送","餵食","發展遲緩","定位系統","警示系統","監測","監控","守衛隊","管家","小幫手","睡眠","falling","bed","照護品質"], 2],
-          ["admin", ["病歷","編碼","icd","健保","給付","交班","流程","his","emr","fhir","客服","工作流","工作流程","自動化","簡報","網站","網頁","影片生成","剪輯","剪片","會議紀錄","表單","口述記錄","報告生成","結構化報告","專利","法規","查驗登記","取證","認證","核准","審查","揭露","規範","翻譯","效率","生產力","寫程式助手","生成app","生成網頁","提詞器","導航","數位轉型","願景","現況","推動","落地","高峰會","論壇","研討會","大會","募資","資金","扶植","產學","布局","品質控管","品管","驗證","標準","互通","整合","戰略","概況","展覽","科技展","商機","市場","產業化","轉型"], 2],
-          ["research", ["文獻","論文","投稿","研究","數據分析","大數據","統計","統合分析","meta-analysis","模型訓練","模型開發","標註","資料集","數據集","基因","dna","演算法","算法","課程","學習","教學","教程","知識庫","rag","證據查詢","實證","引用","bib","zotero","endnote","pubmed","研究助理","假說","實驗","開發流程","程式","python","程式碼","api","mcp","agent","深度學習","機器學習","机器学习","神經網絡","神经网络","卷積","支持向量","強化學習","强化学习","哲學","哲学","探索","原理","方法","人文社會","圍棋","無人機","機台","設計創新","大模型","開源模型"], 2]
-        ]
-      };
-      function kwHit(text, kw) {
-        var k = kw.toLowerCase();
-        if (/^[a-z0-9][a-z0-9 .\-]*$/.test(k)) {
-          var esc = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-          return new RegExp("(^|[^a-z0-9])" + esc + "([^a-z0-9]|$)").test(text);
-        }
-        return text.indexOf(k) > -1;
-      }
-      function classifyByRules(item, extra, scheme) {
-        var title = (item.title || "").toLowerCase();
-        var sum = (item.sum || "").toLowerCase();
-        var ex = (extra || "").toLowerCase();
-        var scores = {};
-        Object.keys(SCHEMES[scheme].cats).forEach(function (c) { scores[c] = 0; });
-        CLS_RULES[scheme].forEach(function (rule) {
-          var cat = rule[0], kws = rule[1], w = rule[2];
-          kws.forEach(function (kw) {
-            if (kwHit(title, kw)) scores[cat] += 4 * w;
-            else if (kwHit(sum, kw)) scores[cat] += 1 * w;
-            if (kwHit(ex, kw)) scores[cat] += 0.5 * w;
-          });
-        });
-        if (scheme === "type") {
-          if (item.theme === "research") scores.tutorial += 1.5;
-          if (item.theme === "medical") scores.clinical += 1.5;
-          if (item.theme === "device") scores.product += 2;
-          if (item.theme === "policy") scores.news += 2;
-          if (item.theme === "agent") scores.tutorial += 1;
-        } else if (scheme === "scene") {
-          if (item.theme === "research") scores.research += 3;
-          if (item.theme === "agent") scores.research += 1.5;
-          if (item.theme === "medical") scores.diagnosis += 1;
-          if (item.theme === "device") scores.care += 2;
-          if (item.theme === "policy") scores.admin += 3;
-        }
-        var best = null, bestScore = -1;
-        Object.keys(scores).forEach(function (c) {
-          if (scores[c] > bestScore) { bestScore = scores[c]; best = c; }
-        });
-        return best;
-      }
       function extractYear(item, extra) {
         if (item.date) {
           var dy = parseInt(item.date.slice(0, 4), 10);
@@ -350,11 +312,52 @@
       function topicOf(kind, idx) {
         return TOPIC_CODES[TOPIC_ASSIGN[kind].charAt(idx)] || "other";
       }
+      /* 內容類型逐項對照表（2026-12-12 重新分類，14 類）：
+         判斷原則：以內容形式與主要用途為準——期刊／會議研究成果歸研究論文；
+         統合分析與系統性回顧的方法、實作與綜述歸系統性回顧與統合分析；
+         臨床試驗與篩檢試驗歸臨床試驗與實證；硬體、機器人、穿戴與醫材歸產品與裝置；
+         App、平台、系統與模型產品歸軟體平台與工具；系統性講授歸教學課程；
+         操作教學、技巧整理與懶人包歸教學文章與懶人包；演講、論壇、研討會與
+         成果發表會歸演講與研討會；新聞報導、市場趨勢與政策推動歸產業新聞與政策；
+         專利分析、法規指引與投稿規範歸專利與法規文件；醫院導入與應用經驗歸案例分享；
+         開源模型與專案歸開源專案；資料集釋出與資料庫歸資料集與基準。
+         代碼依序對應 POSTS（28）、VIDEOS（205）、NOTES（151）的原始順序。 */
+      var TYPE_CODES = { P: "paper", M: "review", T: "trial", D: "device", S: "software",
+        C: "course", G: "guide", K: "talk", N: "news", L: "patent", A: "case",
+        O: "opensource", B: "dataset", X: "other" };
+      var TYPE_ASSIGN = {
+        posts: "GGONALCOANXNGNGSGGPOLGSASGBS",
+        videos: "ASNKKCKKKKKKKSSAAGGSSSKSPSNSAKKKKKKKKKKADSCMMCMMGMKGCCGGGMCGCCKGGGBGKKKKKKKKKKKKKKKLLLLLLLLGGGSGSSKGGSGGGSGGGGASASSGCKGGGCCGOGSKGGGGSSSGKAKKKAGDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+        notes: "PSGGBNAGGNANPNSSNNPAABAPDDDDPGNGAGAASPNDTDNAPADGPAPNTANNMGNDDANANAAADDDPSADDDNDDSNXADSANAPDASADAASDPSDAAADGSASDSAADDAASSSSSSSSSSSSSASGGGGGGGGGBGGPOKAGG"
+      };
+      /* 應用場景逐項對照表（2026-12-12 重新分類，16 類）：
+         判斷原則：以內容主要服務的臨床或工作場景為準——影像判讀、篩檢與檢測歸疾病診斷；
+         風險分數、復發與惡化預測歸風險預測與預警；CDS、證據查詢與治療計畫歸治療決策；
+         術中監測與輔助歸手術輔助；藥物辨識、藥櫃與處方歸用藥管理；透析、糖尿病等
+         慢病管理歸慢性病照護；長照、居家、陪伴與防跌照護歸長照與居家照護；
+         ICU、急診檢傷、生命徵象連續監測與早期預警歸急重症監測；健康促進、睡眠與
+         生理量測歸健康促進與預防；智慧醫院營運、流程與交班歸醫院行政與流程；
+         病歷生成、語音輸入、疾病編碼與 FHIR 歸病歷與文件處理；文獻、統計、基因與
+         藥物研發歸醫學研究；非醫療的 AI 工具、程式教學與通用課程歸通用AI與程式開發；
+         專利、法規取證與產業布局等無特定臨床場景者歸其他。
+         代碼依序對應 POSTS（28）、VIDEOS（205）、NOTES（151）的原始順序。 */
+      var SCENE_CODES = { D: "diagnosis", P: "prediction", T: "treatment", S: "surgery",
+        M: "medication", C: "chronic", L: "longterm", E: "critical", H: "prevention",
+        A: "admin", R: "records", Q: "research", U: "education", G: "public",
+        W: "general", X: "other" };
+      var SCENE_ASSIGN = {
+        posts: "QWQWWQWWTAXAEQQTQQWWTQDGDWWD",
+        videos: "LMALAXAXDADDGMMDRLLDHDXLDRLERAQTTATATQLLCLQQQQQQQQQQQQQQQQQQPQQQQQQQWWWXWPDXWAWWXWWXXXXXXXXWQQTWTWRWWWQWWWWWQWWWWWWWWWDWWWWWWWWQWWWWWWWWAADLAAWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        notes: "DMDQDADWRDADDXDDXXDDADDDCCLLDTTTALPADDTDDDDRMRMQPDDDTEAXQQDLLPRRHEPEEEPDHRHDLACDTXXPLDUXPETEDDTEDRMHPCLARCDDRRSCELLLEACDRTTRDECDPTTPRWWWWWWWDWQWWDTEWQQ"
+      };
+      function assignOf(codes, table, kind, idx) {
+        return codes[table[kind].charAt(idx)] || "other";
+      }
       function classifyItem(item, extra) {
         return {
           domain: item._topic || "other",
-          type: classifyByRules(item, extra, "type"),
-          scene: classifyByRules(item, extra, "scene"),
+          type: item._type || "other",
+          scene: item._scene || "other",
           year: extractYear(item, extra)
         };
       }
@@ -416,7 +419,9 @@
       var noteSection = document.getElementById("noteSection");
       var noteGroups = document.getElementById("noteGroups");
       var noteEmpty = document.getElementById("noteEmpty");
-      var catChips = document.getElementById("catChips");
+      var catSelect = document.getElementById("catSelect");
+      var catLabel = document.getElementById("catLabel");
+      var catCurrent = document.getElementById("catCurrent");
       var schemeTabs = document.getElementById("schemeTabs");
       var schemeNote = document.getElementById("schemeNote");
       var state = { platform: "all", scheme: "domain", cat: "all", q: "" };
@@ -425,16 +430,22 @@
       POSTS.forEach(function (item, idx) {
         item._platform = item.p;
         item._topic = topicOf("posts", idx);
+        item._type = assignOf(TYPE_CODES, TYPE_ASSIGN, "posts", idx);
+        item._scene = assignOf(SCENE_CODES, SCENE_ASSIGN, "posts", idx);
         item.cls = classifyItem(item, item.author);
       });
       VIDEOS.forEach(function (item, idx) {
         item._platform = "yt";
         item._topic = topicOf("videos", idx);
+        item._type = assignOf(TYPE_CODES, TYPE_ASSIGN, "videos", idx);
+        item._scene = assignOf(SCENE_CODES, SCENE_ASSIGN, "videos", idx);
         item.cls = classifyItem(item, item.topics.join(" ") + " " + item.ch + " " + VIDEO_GROUPS[item.g].label);
       });
       NOTES.forEach(function (item, idx) {
         item._platform = "on";
         item._topic = topicOf("notes", idx);
+        item._type = assignOf(TYPE_CODES, TYPE_ASSIGN, "notes", idx);
+        item._scene = assignOf(SCENE_CODES, SCENE_ASSIGN, "notes", idx);
         item.cls = classifyItem(item, item.s);
       });
       var ALL_ITEMS = POSTS.concat(VIDEOS, NOTES);
@@ -572,15 +583,16 @@
           render();
         });
       }
-      function buildCatChips(){
+      function buildCatSelect(){
         var cats = SCHEMES[state.scheme].cats;
-        var html = '<button class="chip" data-cat="all" aria-pressed="' + (state.cat === "all") + '">全部<span class="n" data-count="all"></span></button>';
+        var html = '<option value="all">全部</option>';
         Object.keys(cats).forEach(function (c) {
-          html += '<button class="chip" data-cat="' + c + '" aria-pressed="' + (state.cat === c) + '">' +
-            cats[c] + '<span class="n" data-count="' + c + '"></span></button>';
+          html += '<option value="' + c + '">' + cats[c] + '</option>';
         });
-        catChips.innerHTML = html;
-        catChips.setAttribute("aria-label", "依" + SCHEMES[state.scheme].label + "篩選");
+        catSelect.innerHTML = html;
+        catSelect.value = state.cat;
+        catSelect.setAttribute("aria-label", "依" + SCHEMES[state.scheme].label + "篩選");
+        catLabel.textContent = SCHEMES[state.scheme].label;
         schemeNote.textContent = SCHEMES[state.scheme].note;
       }
       function updateCatCounts(){
@@ -591,9 +603,15 @@
           var c = item.cls[state.scheme];
           counts[c] = (counts[c] || 0) + 1;
         });
-        catChips.querySelectorAll("[data-count]").forEach(function (el) {
-          el.textContent = counts[el.getAttribute("data-count")] || 0;
+        var cats = SCHEMES[state.scheme].cats;
+        Array.prototype.forEach.call(catSelect.options, function (opt) {
+          var v = opt.value;
+          var label = v === "all" ? "全部" : cats[v];
+          opt.textContent = label + "（" + (counts[v] || 0) + "）";
         });
+        catCurrent.innerHTML = state.cat === "all"
+          ? "共 <b>" + counts.all + "</b> 則"
+          : "已選 <b>" + clsLabel(state.scheme, state.cat) + "</b>・<b>" + (counts[state.cat] || 0) + "</b> 則";
       }
       schemeTabs.addEventListener("click", function (e) {
         var btn = e.target.closest("button.scheme-tab");
@@ -602,19 +620,15 @@
         btn.setAttribute("aria-pressed", "true");
         state.scheme = btn.getAttribute("data-scheme");
         state.cat = "all";
-        buildCatChips();
+        buildCatSelect();
         render();
       });
-      catChips.addEventListener("click", function (e) {
-        var btn = e.target.closest("button.chip");
-        if (!btn) return;
-        catChips.querySelectorAll("button.chip").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
-        btn.setAttribute("aria-pressed", "true");
-        state.cat = btn.getAttribute("data-cat");
+      catSelect.addEventListener("change", function (e) {
+        state.cat = e.target.value;
         render();
       });
       wireChips("platformChips", "platform", "data-platform");
-      buildCatChips();
+      buildCatSelect();
       document.getElementById("q").addEventListener("input", function(e){
         state.q = e.target.value.trim();
         render();
